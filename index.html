@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>INTEGRITY TOURISM – Integrity Tourism in Lima, Peru</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Top rated private tours in Lima, Peru." />
+
+  <!-- FAVICONS (coloca los archivos en la raíz del proyecto) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="integrity_favicon_32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="integrity_favicon_192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="integrity_favicon_180.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="integrity_favicon_512.png">
+  <!-- opcional: clásico .ico con múltiples tamaños -->
+  <link rel="icon" href="favicon.ico">
+
+  <meta name="theme-color" content="#0f2f34">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <!-- Asegúrate de tener assets/logo.png -->
+        <img class="brand-logo" src="assets/logo.png" alt="Integrity Tourism logo" width="64" height="64">
+        <div>
+          <div class="brand-name">INTEGRITY TOURISM</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="kicker">Offering comprehensive, top-rated private tours of</div>
+      <h1 id="hero-title">THE BEST OF LIMA</h1>
+      <p>Experts in private one-day overview tours of Lima. Personalised. Flexible. Memorable.</p>
+    </div>
+  </section>
+
+  <!-- CONTENT (demo) -->
+  <section class="section">
+    <div class="container">
+      <h2 id="tours">Top-selling tours</h2>
+      <p class="muted">Choose from our most loved experiences in Lima. Clear routes, trusted guides, private transportation.</p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2>About Integrity Tourism</h2>
+      <p class="muted">Private tours led by professionally licensed guides. Culture, history and gastronomy wrapped into unforgettable days.</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p>Email: info@integritytourism.com · Instagram: @integrity_tourism</p>
+    </div>
+  </section>
+
+  <!-- Sticky CTA (móvil) -->
+  <a class="cta cta-sticky" href="https://book.peek.com/s/87e3944c-aeff-4db1-9313-1070053c648a/7D467" target="_blank" rel="noopener">Book Now</a>
+
+  <script>
+    // Encoger navbar y REDUCIR logo al hacer scroll
+    const nav = document.getElementById('navbar');
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (y > 10) nav.classList.add('shrink','navbar--shadow');
+      else nav.classList.remove('shrink','navbar--shadow');
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  </script>
+
+</body>
+</html>

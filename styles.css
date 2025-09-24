@@ -1,0 +1,93 @@
+:root{
+  --brand:#0f2f34;
+  --cta:#FF6B35;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --nav-h:108px;            /* navbar más alto para que el logo luzca */
+  --nav-h-shrink:64px;      /* altura al hacer scroll */
+  --logo-size:64px;         /* tamaño logo normal (antes 40px) */
+  --logo-size-shrink:36px;  /* tamaño logo encogido */
+  --container:1200px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);
+  background:#fff;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  position:sticky; top:0; z-index:50;
+  height:var(--nav-h);
+  display:flex; align-items:center;
+  background:#fff; border-bottom:1px solid #e5e7eb;
+  transition:height .28s ease, box-shadow .28s ease, background .28s ease;
+}
+.navbar--shadow{ box-shadow:0 6px 20px rgba(0,0,0,.06); }
+
+.nav-inner{
+  width:100%; max-width:var(--container); margin:0 auto; padding:0 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+
+.brand{
+  display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit;
+  white-space:nowrap;
+}
+.brand-logo{
+  width:var(--logo-size); height:var(--logo-size);
+  border-radius:10px; object-fit:contain;
+  transition:transform .25s ease, width .25s ease, height .25s ease;
+  /* mejora la nitidez en pantallas retina */
+  image-rendering:-webkit-optimize-contrast;
+}
+.brand-name{font-weight:800; letter-spacing:.5px; font-size:20px;}
+.brand-sub{display:block; font-size:13px; color:var(--muted); margin-top:2px;}
+
+/* Reducir logo y navbar al hacer scroll */
+.navbar.shrink{ height:var(--nav-h-shrink); }
+.navbar.shrink .brand-logo{
+  width:var(--logo-size-shrink); height:var(--logo-size-shrink);
+  transform:translateY(0);
+}
+
+nav ul{list-style:none; margin:0; padding:0; display:flex; gap:22px;}
+nav a{color:var(--text); text-decoration:none; font-weight:600;}
+nav a:hover{opacity:.75}
+
+.cta{
+  appearance:none; border:0; background:var(--cta); color:#fff; font-weight:700;
+  padding:12px 18px; border-radius:10px; cursor:pointer; text-decoration:none;
+}
+.cta:focus{outline:3px solid rgba(255,107,53,.35); outline-offset:2px;}
+
+@media (max-width: 768px){
+  .cta-sticky{
+    position:fixed; left:12px; right:12px; bottom:14px; z-index:40;
+    text-align:center; padding:14px 18px; border-radius:14px;
+  }
+  nav ul{display:none;} /* menú móvil simplificado para esta demo */
+  /* en móvil, hacemos el logo un poquito más grande arriba */
+  :root{ --logo-size:68px; --logo-size-shrink:40px; --nav-h:112px; --nav-h-shrink:64px; }
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative; height:64vh; min-height:420px;
+  background:url('https://www.integritytourism.com/uploads/4/9/8/9/49895011/background-images/819099501.jpeg') center/cover no-repeat;
+  color:#fff; display:flex; align-items:center;
+}
+.hero::after{content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.25));}
+.hero-inner{position:relative; z-index:1; width:100%; max-width:var(--container); margin:0 auto; padding:0 16px;}
+.kicker{letter-spacing:.12em; text-transform:uppercase; font-weight:800; opacity:.92}
+.hero h1{margin:.2em 0 .4em; font-size:clamp(40px,5vw,68px); line-height:1.05}
+.hero p{max-width:720px; font-size:clamp(16px,2.2vw,20px); opacity:.95}
+
+/* ===== SECTION ===== */
+.section{padding:56px 16px;}
+.container{max-width:var(--container); margin:0 auto;}
+.muted{color:#6b7280}
